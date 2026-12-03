@@ -1,0 +1,13 @@
+{
+  "name": "Velocity Royale (Workshop-Material)",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*' && git fetch origin --tags && { [ \"$(git rev-parse --is-shallow-repository)\" = false ] || git fetch --unshallow; } && npm install -g @github/copilot",
+  "customizations": {
+    "vscode": {
+      "extensions": ["GitHub.copilot-chat"]
+    }
+  }
+}
