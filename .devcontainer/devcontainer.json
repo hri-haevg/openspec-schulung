@@ -1,0 +1,28 @@
+{
+  "name": "Velocity Royale",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "forwardPorts": [3000, 5173],
+  "portsAttributes": {
+    "3000": { "label": "Server" },
+    "5173": { "label": "Web (Vite)", "onAutoForward": "openBrowser" }
+  },
+  "containerEnv": {
+    "WORKSHOP_UPSTREAM_REPO": "CI-Till-Krempel/velocity-royale"
+  },
+  "postCreateCommand": "bash .devcontainer/ensure-workshop-branches.sh && npm ci && npx playwright install --with-deps chromium && npm install -g @github/copilot",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot-chat",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-playwright.playwright",
+        "vitest.explorer"
+      ]
+    }
+  }
+}
