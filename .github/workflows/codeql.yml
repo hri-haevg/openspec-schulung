@@ -1,0 +1,28 @@
+# Code-Scanning mit CodeQL. In privaten Repos nur mit GitHub Code Security wirksam –
+# ohne Lizenz schlägt der Upload fehl. Deshalb Opt-in: Repository-Variable CODEQL_ENABLED=true
+# setzen (Settings → Secrets and variables → Actions → Variables), sobald Code Scanning aktiv ist.
+# Alternative: in den Repo-Einstellungen "Code scanning → Default setup" aktivieren und diese Datei löschen.
+name: CodeQL
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Analyse (JavaScript/TypeScript)
+    if: vars.CODEQL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v4
