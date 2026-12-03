@@ -1,0 +1,48 @@
+schema: spec-driven
+
+context: |
+  Language: German
+  All artifacts must be written in German.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Produkt: Velocity Royale ist eine Web-App für Planning Poker. Ein Team schätzt
+  User Stories verdeckt im Browser und deckt gleichzeitig auf – ohne Konto, per
+  Einladungslink. Ziel: schneller und unbeeinflusster schätzen als per Chat.
+  Quellen: specs/requirements/prd.md (US-1 bis US-8, Regeln R1 bis R11),
+  specs/requirements/decisions.md (Produktentscheidungen),
+  specs/architecture/architecture.md (Leitprinzipien, AE-1 bis AE-6).
+
+  Fachbegriffe (in Specs genau so verwenden):
+  - Session: gemeinsamer Raum eines Teams, lebt höchstens 24 h ohne Aktivität.
+  - Moderator: legt die Session an, steuert Stories und Runden. Teilnehmer: schätzt.
+  - Story: zu schätzende Aufgabe; Status offen, in Schätzung, aufgedeckt, geschätzt.
+  - Runde: eine Schätzung einer Story; Karten sind verdeckt bis zum Aufdecken.
+  - Kartensatz: Fibonacci oder T-Shirt (R1); "?" und "Kaffee" zählen als
+    abgestimmt, aber nicht in der Auswertung (R2).
+  - Auswertung: Verteilung, Median, Spanne, Konsens, Ausreißer, Vorschlag (R4–R7).
+  - Endwert: vom Moderator festgelegte Karte einer geschätzten Story.
+
+  Leitprinzipien (gelten für jede Spec):
+  - Der Server ist die Quelle der Wahrheit; Moderatoraktionen werden serverseitig geprüft.
+  - Verdeckt heißt verdeckt: Karten verlassen den Server erst nach dem Aufdecken.
+  - Fachregeln gehören in den reinen Domänenkern und sind vollständig testbar.
+  - Einfach vor skalierbar: eine Instanz, Zustand im Arbeitsspeicher.
+
+  Capabilities: session, stories, voting (umgesetzt), result (geplant, US-7/US-8).
+  Nicht im Scope des MVP: Konten, Speicherung über 24 h, Jira/Azure DevOps,
+  Video/Chat, mehrere Server-Instanzen, Rundenhistorie, Auto-Aufdecken, Beobachter.
+
+rules:
+  proposal:
+    - "Nenne die betroffenen User Stories und Regeln aus dem PRD mit ID (z. B. US-7, R4)."
+    - "Grenze ausdrücklich ab, was nicht Teil des Changes ist."
+  specs:
+    - "Jede Fachregel aus dem PRD, die der Change berührt, hat mindestens ein Szenario."
+    - "Übernimm die Beispiele aus der Regeltabelle des PRD wörtlich als Szenarien."
+    - "Beschreibe beobachtbares Verhalten, keine Funktions- oder Klassennamen."
+  design:
+    - "Verweise auf die Architekturentscheidungen (AE-1 bis AE-6), wenn du ihnen folgst oder abweichst."
+  tasks:
+    - "Tests zuerst: Jede Task-Gruppe beginnt mit den Tests für ihre Szenarien."
+    - "Halte die Schichtung ein: Domänenkern, dann Server, dann Web, dann E2E."
+    - "Jede Task ist in höchstens 30 Minuten erledigt."
