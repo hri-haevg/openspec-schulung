@@ -1,0 +1,10 @@
+# Code-Owner je Capability-Spec: Änderungen an einer Spec brauchen das Review ihrer Owner.
+# Vorlage – Handles durch echte GitHub-Teams oder -Personen ersetzen und Zeilen einkommentieren.
+# Wirkt erst mit Branch Protection "Require review from Code Owners" auf main.
+#
+# /openspec/specs/session/   @<org>/team-session
+# /openspec/specs/stories/   @<org>/team-backlog
+# /openspec/specs/voting/    @<org>/team-voting
+# /openspec/specs/result/    @<org>/team-voting
+# /openspec/config.yaml      @<org>/product-owners
+# /.github/copilot-instructions.md  @<org>/tech-leads

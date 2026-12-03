@@ -1,0 +1,19 @@
+{
+  "name": "@velocity-royale/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/main.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "10.1.12",
+    "@fastify/websocket": "11.3.7",
+    "@velocity-royale/domain": "*",
+    "fastify": "5.12.8"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.2",
+    "ws": "8.23.0"
+  }
+}

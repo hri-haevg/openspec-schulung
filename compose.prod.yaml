@@ -1,0 +1,9 @@
+# Lokale "Produktion" ohne Smoke-Test – für den geprüften Weg: npm run deploy:local -- <image> <version>
+# Start: IMAGE=ghcr.io/<owner>/velocity-royale:<sha> docker compose -f compose.prod.yaml up -d
+services:
+  app:
+    image: ${IMAGE:-velocity-royale:local}
+    container_name: velocity-royale-prod
+    ports:
+      - '8080:3000'
+    restart: unless-stopped

@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    name: Release mit Notes aus OpenSpec
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Release Notes aus archivierten Changes
+        run: node scripts/release-notes.mjs "$GITHUB_REF_NAME" > release-notes.md && cat release-notes.md
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image mit Versions-Tag versehen
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          sha="$(git rev-parse --short=7 "$GITHUB_SHA")"
+          docker buildx imagetools create -t "$image:$GITHUB_REF_NAME" "$image:$sha"
+          echo "" >> release-notes.md
+          echo "Image: \`$image:$GITHUB_REF_NAME\` (Commit \`$sha\`)" >> release-notes.md
+      - name: GitHub Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md

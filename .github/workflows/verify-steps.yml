@@ -1,0 +1,41 @@
+name: Verify workshop steps
+
+on:
+  push:
+    branches: ['workshop/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.step }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        step:
+          - 00-setup
+          - 01-product-vision
+          - 02-requirements
+          - 03-implementation
+          - 04-review-qa
+          - 05-integration
+          - 06-release
+          - 07-operations
+    steps:
+      - uses: actions/checkout@v7
+        id: checkout
+        continue-on-error: true
+        with:
+          ref: workshop/copilot-openspec/${{ matrix.step }}
+      - if: steps.checkout.outcome == 'success'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.checkout.outcome == 'success'
+        run: npm ci && npm run verify
+      - if: steps.checkout.outcome == 'success'
+        run: npx playwright install --with-deps chromium && npm run test:e2e
