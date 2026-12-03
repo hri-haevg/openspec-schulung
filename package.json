@@ -1,0 +1,43 @@
+{
+  "name": "velocity-royale",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,magenta \"npm run dev -w @velocity-royale/server\" \"npm run dev -w @velocity-royale/web\"",
+    "build": "npm run build -w @velocity-royale/web",
+    "start": "node apps/server/src/main.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p packages/domain && tsc -p apps/server && tsc -p apps/web && tsc -p e2e",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "spec:validate": "openspec validate --all --strict",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run spec:validate && npm run spec:check-archived && npm run build",
+    "doctor": "node scripts/doctor.mjs",
+    "spec:check-archived": "node scripts/check-archived.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@fission-ai/openspec": "2.2.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@vitest/coverage-v8": "5.1.2",
+    "concurrently": "10.0.7",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
