@@ -1,0 +1,43 @@
+# Track: GitHub Copilot + OpenSpec
+id: copilot-openspec
+title: GitHub Copilot + OpenSpec
+branchPrefix: workshop/copilot-openspec/
+
+specMethod:
+  name: OpenSpec
+  package: '@fission-ai/openspec'
+  version: 2.2.0 # in package.json gepinnt, Aufruf über `npx openspec`
+  schema: spec-driven
+  init: npx openspec init --tools github-copilot --scope project --no-copilot-cloud --language German
+  skills: .agents/skills/ # openspec-propose, -apply-change, -archive-change, -explore, -update-change, -sync-specs
+
+agent:
+  name: GitHub Copilot
+  licenseMinimum: Business
+  ide: Visual Studio Code (aktuell)
+  extensions: [GitHub.copilot-chat]
+  usedFeatures: [agent-mode, custom-instructions, agent-skills]
+  optionalFeatures: [copilot-code-review, coding-agent, mcp, autofix] # nur erwähnt, nicht vorausgesetzt
+  cli:
+    package: '@github/copilot'
+    testedVersion: 1.0.116
+    optional: true # gleiche Skills (.agents/skills) und Anweisungen wie VS Code; im Devcontainer vorinstalliert
+
+runtime:
+  node: '>=22.20 (empfohlen 24 LTS)'
+  docker: ab Phase 6
+  githubCli: empfohlen
+
+steps:
+  - 00-setup
+  - 01-product-vision
+  - 02-requirements
+  - 03-implementation
+  - 04-review-qa
+  - 05-integration
+  - 06-release
+  - 07-operations
+demoBranches:
+  - demo/integration-a # add-auto-reveal, archiviert
+  - demo/integration-b # add-observer-role, nicht archiviert
+  - demo/integration-resolved # Endstand nach der Demo
